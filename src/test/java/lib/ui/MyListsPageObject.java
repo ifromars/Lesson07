@@ -68,4 +68,12 @@ abstract public class MyListsPageObject extends MainPageObject {
                 90);
 
     }
+
+    public void clickForArticleByTitle(String articleTitle){
+        String ArticleXpathName = getArticleXpathName(articleTitle);
+        this.waitForElementAndClick(ArticleXpathName,
+                "Элемент на странице" + articleTitle,
+                90);
+
+    }
 }

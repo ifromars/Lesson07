@@ -1,6 +1,7 @@
 package lib.ui;
 
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 
 import lib.Platform;
@@ -18,11 +19,16 @@ abstract public class ArticlePageObject extends MainPageObject {
             OK_BUTTON,
             TITLE,
             CREATE_NEW_LIST,
-            GOT_IT;
+            GOT_IT,
+            FOLDER_ANDROID;
 
     private static String getTitleElement(String substring){
         return TITLE_ELEMENT_TPL.replace("{TITLE}", substring);
     }
+    private static String getFolderName(String substring){
+        return FOLDER_ANDROID.replace("{FOLDER}", substring);
+    }
+
     public ArticlePageObject (AppiumDriver driver){
         super (driver);
     }
@@ -84,4 +90,19 @@ abstract public class ArticlePageObject extends MainPageObject {
         );
     }
 
+    public void saveArticleToExistingList(String nameOfFolder) {
+        String folderName = getFolderName(nameOfFolder);
+        this.waitForElementAndClick(SAVE_PAGE_TO_LIST,
+                "Элемент 'Сохранить в список' не найден",
+                90
+        );
+        this.waitForElementAndClick(SAVE_PAGE_OK_BUTTON,
+                "Тост не найден",
+                90
+        );
+        waitForElementAndClick(folderName,
+                "Список не найден",
+                10
+        );
+    }
 }
