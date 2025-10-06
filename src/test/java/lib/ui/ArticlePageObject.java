@@ -3,18 +3,22 @@ package lib.ui;
 
 import io.appium.java_client.AppiumDriver;
 
+import lib.Platform;
 import org.openqa.selenium.WebElement;
 
-public class ArticlePageObject extends MainPageObject {
+abstract public class ArticlePageObject extends MainPageObject {
 
-    private static final String
-            SKIP_GAMES_BUTTON = "androidUIAutomator:new UiSelector().resourceId(\"org.wikipedia:id/closeButton\")",
-            TITLE_ELEMENT_TPL = "androidUIAutomator:new UiSelector().text(\"{TITLE}\").instance(0)",
-            FOOTER_ELEMENT = "xpath://*[@text = 'Просмотреть статью в браузере']",
-            SAVE_PAGE_TO_LIST = "id:org.wikipedia:id/page_save",
-            SAVE_PAGE_OK_BUTTON = "id:org.wikipedia:id/snackbar_action",
-            SAVE_PAGE_FOLDER_NAME = "id:org.wikipedia:id/text_input",
-            OK_BUTTON = "id:android:id/button1";
+    protected static String
+            SKIP_GAMES_BUTTON,
+            TITLE_ELEMENT_TPL,
+            FOOTER_ELEMENT,
+            SAVE_PAGE_TO_LIST,
+            SAVE_PAGE_OK_BUTTON,
+            SAVE_PAGE_FOLDER_NAME,
+            OK_BUTTON,
+            TITLE,
+            CREATE_NEW_LIST,
+            GOT_IT;
 
     private static String getTitleElement(String substring){
         return TITLE_ELEMENT_TPL.replace("{TITLE}", substring);
@@ -27,11 +31,15 @@ public class ArticlePageObject extends MainPageObject {
         this.waitForElementAndClick(SKIP_GAMES_BUTTON, "Кнопки 'Пропустить' нет", 15);
     }
 
+    public void clickGotItiOS(){
+        this.waitForElementAndClick(GOT_IT, "Кнопки 'Понятно' нет", 90);
+    }
+
     public WebElement waitForTitleElement(String substring){
         String getTitleElement = getTitleElement(substring);
         return  this.waitForElementPresent(getTitleElement,
                 "Не могу найти заголовок",
-                15);
+                90);
     }
 
     public String getArticleTitle(String substring){
@@ -40,28 +48,39 @@ public class ArticlePageObject extends MainPageObject {
     }
 
     public void swipeToFooter(){
+
+        if(Platform.getInstance().isiOS()){
+            this.swipeUpTillElementAppears(FOOTER_ELEMENT,"Футер статьи не найден",40);
+        }else{
         this.swipeUpToFindElement(FOOTER_ELEMENT,
                 "Футер статьи не найден",
-                20);
+                90);
+        }
     }
 
     public void saveArticleToMyList(String nameOfFolder){
         this.waitForElementAndClick(SAVE_PAGE_TO_LIST,
                 "Элемент 'Сохранить в список' не найден",
-                10
+                90
         );
         this.waitForElementAndClick(SAVE_PAGE_OK_BUTTON,
                 "Тост не найден",
-                10
+                90
         );
-
         this.waitForElementAndSendKeys(SAVE_PAGE_FOLDER_NAME,
                 nameOfFolder,
                 "Поле ввода не найдено" ,
-                10);
+                90);
         this.waitForElementAndClick(OK_BUTTON,
                 "Элемент 'Ок' не найден",
-                10
+                90
+        );
+    }
+
+    public void saveArticleToSaved(){
+        this.waitForElementAndClick(SAVE_PAGE_TO_LIST,
+                "Элемент 'Сохранить в список' не найден",
+                90
         );
     }
 

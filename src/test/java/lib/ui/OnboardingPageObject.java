@@ -1,6 +1,5 @@
 package lib.ui;
 
-import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 
 public class OnboardingPageObject extends MainPageObject {
@@ -12,6 +11,6 @@ public class OnboardingPageObject extends MainPageObject {
     }
 
     public void skipOnboarding(){
-        this.waitForElementAndClick(SKIP_ONBOARDING_BUTTON, "Кнопки 'Пропустить' нет", 15);
+        this.waitForElementAndClick(SKIP_ONBOARDING_BUTTON, "Кнопки 'Пропустить' нет", 90);
     }
 }

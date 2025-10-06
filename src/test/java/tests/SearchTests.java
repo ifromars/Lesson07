@@ -1,25 +1,21 @@
 package tests;
 
 import lib.CoreTestCase;
-import lib.ui.OnboardingPageObject;
 import lib.ui.SearchPageObject;
+import lib.ui.factories.SearchPageObjectFactory;
 import org.junit.Test;
 
 public class SearchTests extends CoreTestCase {
 
     @Test
     public void testFindSearchTitle(){
-        SearchPageObject SearchPageObject = new SearchPageObject(driver);
-        OnboardingPageObject OnboardingPageObject = new OnboardingPageObject(driver);
-        OnboardingPageObject.skipOnboarding();
+        SearchPageObject SearchPageObject = SearchPageObjectFactory.get(driver);
         SearchPageObject.initSearchInput();
     }
 
     @Test
     public void testSearch(){
-        SearchPageObject SearchPageObject = new SearchPageObject(driver);
-        OnboardingPageObject OnboardingPageObject = new OnboardingPageObject(driver);
-        OnboardingPageObject.skipOnboarding();
+        SearchPageObject SearchPageObject = SearchPageObjectFactory.get(driver);
         SearchPageObject.initSearchInput();
         SearchPageObject.typeSearchLine("Java");
         SearchPageObject.waitForSearchResult("язык программирования");
@@ -27,10 +23,7 @@ public class SearchTests extends CoreTestCase {
     }
     @Test
     public void testCancelSearch(){
-        SearchPageObject SearchPageObject = new SearchPageObject(driver);
-        OnboardingPageObject OnboardingPageObject = new OnboardingPageObject(driver);
-
-        OnboardingPageObject.skipOnboarding();
+        SearchPageObject SearchPageObject = SearchPageObjectFactory.get(driver);
         SearchPageObject.initSearchInput();
         SearchPageObject.typeSearchLine("Java");
         SearchPageObject.waitForSearchResult("язык программирования");
@@ -44,10 +37,8 @@ public class SearchTests extends CoreTestCase {
 
     @Test
     public void testAmountOfNotEmptySearch(){
-        OnboardingPageObject OnboardingPageObject = new OnboardingPageObject(driver);
-        SearchPageObject SearchPageObject = new SearchPageObject(driver);
+        SearchPageObject SearchPageObject = SearchPageObjectFactory.get(driver);
 
-        OnboardingPageObject.skipOnboarding();
         SearchPageObject.initSearchInput();
         String searchString = "Дискография Linkin Park";
         SearchPageObject.typeSearchLine(searchString);
@@ -59,10 +50,8 @@ public class SearchTests extends CoreTestCase {
 
     @Test
     public void testAmountOfEmptySearch(){
-        OnboardingPageObject OnboardingPageObject = new OnboardingPageObject(driver);
-        SearchPageObject SearchPageObject = new SearchPageObject(driver);
+        SearchPageObject SearchPageObject = SearchPageObjectFactory.get(driver);
 
-        OnboardingPageObject.skipOnboarding();
         SearchPageObject.initSearchInput();
         String searchString = "zxcvbasdfqwer";
         SearchPageObject.typeSearchLine(searchString);

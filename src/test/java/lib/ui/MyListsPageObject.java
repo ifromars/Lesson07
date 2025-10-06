@@ -3,12 +3,20 @@ package lib.ui;
 
 import io.appium.java_client.AppiumDriver;
 
-public class MyListsPageObject extends MainPageObject {
+abstract public class MyListsPageObject extends MainPageObject {
 
-    public static final String
-            FOLDER_NAME_TPL = "androidUIAutomator:new UiSelector().text(\"{FOLDER}\")",
-            POP_UP_MESSAGE_BUTTON = "androidUIAutomator:new UiSelector().text(\"Понятно\")",
-            ARTICLE_TITLE_TPL = "androidUIAutomator:new UiSelector().text(\"{ARTICLE}\")";
+    protected static String
+            FOLDER_NAME_TPL,
+            POP_UP_MESSAGE_BUTTON,
+            ARTICLE_TITLE_TPL,
+            IOS_SWIPE_ACTION_DELETE;
+
+    public void deleteArticleFromList(){
+        this.waitForElementAndClick(
+                IOS_SWIPE_ACTION_DELETE,
+                "Не найден элемент Удалить из списка",
+                90);
+    }
 
     private static String getArticleXpathName(String articleTitle) {
         return ARTICLE_TITLE_TPL.replace("{ARTICLE}", articleTitle);
@@ -26,14 +34,14 @@ public class MyListsPageObject extends MainPageObject {
         String nameOfFolderXpath = getFolderXpathName(nameOfFolder);
         this.waitForElementAndClick(nameOfFolderXpath,
                 "Список 'Test' не найден",
-                10
+                90
         );
     }
 
     public void closePopUpMessage() {
         this.waitForElementAndClick(POP_UP_MESSAGE_BUTTON,
                 "ясно, понятно",
-                10);
+                90);
     }
 
     public void swipeArticleByTitleToDelete(String articleTitle) {
@@ -49,7 +57,7 @@ public class MyListsPageObject extends MainPageObject {
         String ArticleXpathName = getArticleXpathName(articleTitle);
         this.waitForElementNotPresent(ArticleXpathName,
                 "Элемент на странице" + articleTitle,
-                10);
+                90);
 
     }
 
@@ -57,7 +65,7 @@ public class MyListsPageObject extends MainPageObject {
         String ArticleXpathName = getArticleXpathName(articleTitle);
         this.waitForElementPresent(ArticleXpathName,
                 "Элемент на странице" + articleTitle,
-                10);
+                90);
 
     }
 }

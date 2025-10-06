@@ -2,6 +2,7 @@ package lib.ui;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
+import lib.Platform;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -33,15 +34,23 @@ public class MainPageObject {
 
         PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
         Point start = new Point(right_x,middle_y);
-        Point end = new Point(left_x, middle_y);
-        Sequence swipe = new Sequence( finger, 1);
-        swipe.addAction(finger.createPointerMove(Duration.ofMillis(0), PointerInput.Origin.viewport(), start.getX(), start.getY()));
+
+        Point end;
+        if(Platform.getInstance().isAndroid()){
+            end = new Point(left_x, middle_y);
+        }else{
+            int offset_x =(-1 * element.getSize().getWidth());
+            end = new Point(offset_x, middle_y);
+        }
+
+        Sequence swipe = new Sequence(finger, 1);
+        swipe.addAction(finger.createPointerMove(Duration.ofMillis(0),
+                PointerInput.Origin.viewport(), start.getX(), start.getY()));
         swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
-        swipe.addAction(finger.createPointerMove(Duration.ofMillis(1000), PointerInput.Origin.viewport(), end.getX(), end.getY()));
+        swipe.addAction(finger.createPointerMove(Duration.ofMillis(1000),
+                PointerInput.Origin.viewport(), end.getX(), end.getY()));
         swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
         driver.perform(List.of(swipe));
-
-
     }
 
     public void swipeUp (int timeOfSwipe){
@@ -95,7 +104,7 @@ public class MainPageObject {
     }
 
     public WebElement waitForElementPresent(String locator, String error_message){
-        return waitForElementPresent (locator,error_message,15);
+        return waitForElementPresent (locator,error_message,90);
     }
 
     public void assertElementHasText(String locator, String expected_text, String error_message) {
@@ -157,6 +166,28 @@ public class MainPageObject {
         WebElement element = waitForElementPresent(locator, errorMessage, timeoutInSeconds);
         return element.getAttribute(attribute);
     }
+
+
+
+    public void swipeUpTillElementAppears(String locator, String errorMessage, int maxSwipes){
+
+        int alreadySwiped = 0;
+        while (!this.isElementLocatedOnTheScreen(locator)){
+            if(alreadySwiped > maxSwipes){
+                Assert.assertTrue(errorMessage, this.isElementLocatedOnTheScreen(locator));
+            }
+            swipeUpQuick();
+            ++alreadySwiped;
+        }
+    }
+
+    public boolean isElementLocatedOnTheScreen(String locator){
+        int elementLocationByY = this.waitForElementPresent(locator,"Footer не найден",90).getLocation().getY();
+        int screenSizeByY = driver.manage().window().getSize().getHeight();
+        return elementLocationByY < screenSizeByY;
+    }
+
+
 
     private By getLocatorByString(String locatorWithType) {
         String[] explodedLocator = locatorWithType.split(Pattern.quote(":"), 2);

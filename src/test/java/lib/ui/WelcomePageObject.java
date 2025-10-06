@@ -1,6 +1,5 @@
 package lib.ui;
 
-import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 
 public class WelcomePageObject extends MainPageObject{
@@ -16,13 +15,14 @@ public class WelcomePageObject extends MainPageObject{
         STEP_POLICY = "iOSClassChain:**/XCUIElementTypeStaticText[`name == \"Узнайте больше о нашей политике конфиденциальности и условиях использования.\"`]",
         STEP_NEXT = "iOSClassChain:**/XCUIElementTypeStaticText[`name == \"Далее\"`]",
         STEP_GET_STARTED = "iOSClassChain:**/XCUIElementTypeStaticText[`name == \"Начать\"`]",
-        STEP_GOT_IT = "accessibilityId:Понятно";
-    ;
+        STEP_GOT_IT = "accessibilityId:Понятно",
+        SKIP = "accessibilityId:Пропустить";
+
     public void waitForLearnMoreLink(){
         this.waitForElementPresent(
                 STEP_LEARN_MORE_LINK,
                 "'Узнать подробнее о Википедии' не найден",
-                10);
+                90);
     }
 
     public void waitForNewWaysToExplore(){
@@ -62,5 +62,9 @@ public class WelcomePageObject extends MainPageObject{
         this.waitForElementAndClick(STEP_GOT_IT,
                 "'Понятно' не найден",
                 10);
+    }
+
+    public void clickSkip(){
+        this.waitForElementAndClick(SKIP, "Кнопки 'Пропустить' нет", 15);
     }
 }

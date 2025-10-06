@@ -1,23 +1,25 @@
 package tests;
 
 import lib.CoreTestCase;
+import lib.Platform;
 import lib.ui.ArticlePageObject;
-import lib.ui.OnboardingPageObject;
 import lib.ui.SearchPageObject;
+import lib.ui.factories.ArticlePageObjectFactory;
+import lib.ui.factories.SearchPageObjectFactory;
 import org.junit.Test;
 
 public class ArticleTests extends CoreTestCase {
     @Test
     public void testCompareArticleTest(){
-        OnboardingPageObject OnboardingPageObject = new OnboardingPageObject(driver);
-        SearchPageObject SearchPageObject = new SearchPageObject(driver);
-        ArticlePageObject ArticlePageObject = new ArticlePageObject(driver);
+        SearchPageObject SearchPageObject = SearchPageObjectFactory.get(driver);
+        ArticlePageObject ArticlePageObject = ArticlePageObjectFactory.get(driver);;
 
-        OnboardingPageObject.skipOnboarding();
         SearchPageObject.initSearchInput();
         SearchPageObject.typeSearchLine("Java");
         SearchPageObject.clickByArticleWithSubstring("язык программирования");
-        ArticlePageObject.closeWikipediaGamesSuggestion();
+        if (!Platform.getInstance().isiOS()) {
+            ArticlePageObject.closeWikipediaGamesSuggestion();
+        }
         String articleTitle =ArticlePageObject.getArticleTitle("Java");
 
         assertEquals("Неожиданное сообщение",
@@ -27,16 +29,23 @@ public class ArticleTests extends CoreTestCase {
 
     @Test
     public void testSwipeArticleTest(){
-        OnboardingPageObject OnboardingPageObject = new OnboardingPageObject(driver);
-        SearchPageObject SearchPageObject = new SearchPageObject(driver);
-        ArticlePageObject ArticlePageObject = new ArticlePageObject(driver);
+        SearchPageObject SearchPageObject = SearchPageObjectFactory.get(driver);
+        ArticlePageObject ArticlePageObject = ArticlePageObjectFactory.get(driver);;
 
-        OnboardingPageObject.skipOnboarding();
         SearchPageObject.initSearchInput();
-        SearchPageObject.typeSearchLine("APK");
-        SearchPageObject.clickByArticleWithSubstring("файловый формат упакованных приложений, который используется операционной системой Android");
-        ArticlePageObject.closeWikipediaGamesSuggestion();
-        ArticlePageObject.waitForTitleElement("APK");
+        SearchPageObject.typeSearchLine("Airbus");
+        SearchPageObject.clickByArticleWithSubstring("Airbus");
+        // Пропускаем шаг на iOS
+        if (!Platform.getInstance().isiOS()) {
+            ArticlePageObject.closeWikipediaGamesSuggestion();
+        }
+        if (Platform.getInstance().isiOS()){
+            ArticlePageObject.clickGotItiOS();
+            ArticlePageObject.clickGotItiOS();
+            ArticlePageObject.clickGotItiOS();
+        }
+
+        ArticlePageObject.waitForTitleElement("Airbus");
         ArticlePageObject.swipeToFooter();
 
     }
